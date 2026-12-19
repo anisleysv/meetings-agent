@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "allow": [
+      "PowerShell(.\\scripts\\split_audio.ps1 *)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe scripts\\transcribe.py *)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe scripts\\translate.py *)",
+      "PowerShell(.\\.venv\\Scripts\\python.exe scripts\\summarize.py *)"
+    ],
+    "ask": [
+      "PowerShell(*-InstallFfmpeg*)",
+      "PowerShell(*-UpdateProfile*)",
+      "PowerShell(*-Force*)",
+      "PowerShell(*--force*)",
+      "PowerShell(winget *)",
+      "PowerShell(*pip install*)"
+    ],
+    "deny": [
+      "Read(./.venv/**)",
+      "Read(./**/__pycache__/**)",
+      "Read(./.env)",
+      "Edit(//**/*.mkv)",
+      "Edit(//**/*.transcript.json)",
+      "Edit(//**/*.transcript.md)"
+    ]
+  }
+}

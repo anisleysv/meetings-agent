@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "meetings-agent"
+version = "0.1.0"
+description = "Split, transcribe, translate and summarize OBS meeting recordings."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "faster-whisper>=1.1",
+    # faster-whisper 1.2.1 passes metadata_errors to av.open(), which PyAV 19 rejects.
+    "av<19",
+    "python-docx>=1.1",
+    "fpdf2>=2.7.6",
+]
+
+[project.optional-dependencies]
+# NVIDIA runtime DLLs for GPU transcription. Large download; skip on CPU-only machines.
+cuda = [
+    "nvidia-cublas-cu12",
+    "nvidia-cudnn-cu12>=9,<10",
+]
+
+# The tools are plain scripts, not an importable package.
+[tool.setuptools]
+py-modules = []
